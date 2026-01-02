@@ -24,6 +24,33 @@
             inputs.devshell.overlays.default
           ];
         };
+
+        packages.default = pkgs.stdenv.mkDerivation {
+          pname = "gnome-shell-extension-color-scheme-css";
+          version = "1.0.0";
+          src = ./.;
+
+          uuid = "color-scheme-css@sarin.gg";
+
+          dontBuild = true;
+
+          installPhase = ''
+            runHook preInstall
+            mkdir -p $out/share/gnome-shell/extensions/$uuid
+            cp extension.js metadata.json $out/share/gnome-shell/extensions/$uuid/
+            runHook postInstall
+          '';
+
+          passthru.extensionUuid = "color-scheme-css@sarin.gg";
+
+          meta = with lib; {
+            description = "Adds color scheme CSS classes to GNOME Shell panel";
+            homepage = "https://github.com/jessedhillon/gnome-color-scheme-css";
+            license = licenses.mit;
+            platforms = platforms.linux;
+          };
+        };
+
         devShells.default = pkgs.devshell.mkShell {
           name = "${projectName}";
           motd = "{32}${projectName} activated{reset}\n$(type -p menu &>/dev/null && menu)\n";
