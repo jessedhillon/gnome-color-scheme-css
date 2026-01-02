@@ -1,0 +1,2 @@
+[tool.conventional-msg]
+areas = ["all", "dev", "extension"]

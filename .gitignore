@@ -1,0 +1,4 @@
+.direnv/
+.state/
+.envrc
+.session.nvim.*

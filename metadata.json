@@ -1,0 +1,7 @@
+{
+  "uuid": "color-scheme-css@sarin.gg",
+  "name": "Color Scheme CSS",
+  "description": "Adds prefers-dark-color-scheme or prefers-light-color-scheme CSS class to the panel based on system color scheme setting",
+  "shell-version": ["45", "46", "47", "48", "49"],
+  "version": 1
+}
